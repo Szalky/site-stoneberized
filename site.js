@@ -124,6 +124,74 @@
     } finally { btn.disabled = false; }
   });
 
+  // show day: yellow fireworks + message for ~4 s (preview: ?jourdeconcert)
+  (function showDay(){
+    if (typeof SHOWS === "undefined") return;
+    const pad = n => String(n).padStart(2,"0"), now = new Date();
+    const iso = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+    const preview = /[?&]jourdeconcert/.test(location.search);
+    const show = preview ? SHOWS.filter(s=>s.date>=iso).sort((a,b)=>a.date.localeCompare(b.date))[0] : SHOWS.find(s=>s.date===iso);
+    if (!show) return;
+    if (!preview) { try { const k = "showday-"+iso; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k,"1"); } catch(e) {} }
+    const tr = v => (v && typeof v === "object") ? (v[lang] || v.en || "") : (v || "");
+    const line = tr(show.tonight) || `${T[lang].showday_at} ${tr(show.venue)}${lang==="fr"?" !":"!"}`;
+    const ov = document.createElement("div");
+    ov.className = "showday";
+    ov.innerHTML = `<canvas></canvas><div class="showday-txt"><div class="showday-h">${T[lang].showday}</div><div class="showday-p">${line}</div></div>`;
+    document.body.appendChild(ov);
+    const cv = ov.querySelector("canvas"), cx = cv.getContext("2d");
+    const dpr = Math.min(devicePixelRatio||1, 2);
+    const size = () => { cv.width = innerWidth*dpr; cv.height = innerHeight*dpr; cx.setTransform(dpr,0,0,dpr,0,0); };
+    size(); addEventListener("resize", size);
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cols = ["#ffd400","#ffe14d","#ffc400","#fff3a6","#ffb800"];
+    let parts = [], rockets = [], t0 = performance.now(), last = t0, launched = 0, done = false, raf;
+    const W = () => innerWidth, H = () => innerHeight, rnd = (a,b) => a + Math.random()*(b-a);
+    function launch(){
+      rockets.push({ x: rnd(W()*.12, W()*.88), y: H()+10, vx: rnd(-40,40), vy: -rnd(H()*.95, H()*1.25), ty: rnd(H()*.12, H()*.45) });
+    }
+    function burst(x,y){
+      const n = 70 + Math.random()*40|0, sp = rnd(160, 300);
+      for (let i=0;i<n;i++){
+        const a = Math.PI*2*i/n + rnd(-.05,.05), v = sp*rnd(.55,1);
+        parts.push({ x, y, vx: Math.cos(a)*v, vy: Math.sin(a)*v, life: rnd(1, 1.6), age: 0, c: cols[Math.random()*cols.length|0] });
+      }
+    }
+    function frame(t){
+      const dt = Math.min((t-last)/1000, .05); last = t;
+      const el = t - t0;
+      if (!calm && el < 2600 && launched < Math.floor(el/220)+1) { launch(); launched++; }
+      cx.globalCompositeOperation = "destination-out";
+      cx.fillStyle = "rgba(0,0,0,.22)"; cx.fillRect(0,0,W(),H());
+      cx.globalCompositeOperation = "lighter";
+      rockets = rockets.filter(r => {
+        r.x += r.vx*dt; r.y += r.vy*dt; r.vy += 260*dt;
+        cx.fillStyle = "#fff3a6"; cx.beginPath(); cx.arc(r.x, r.y, 2.2, 0, 7); cx.fill();
+        if (r.y <= r.ty || r.vy >= 0) { burst(r.x, r.y); return false; }
+        return true;
+      });
+      parts = parts.filter(p => {
+        p.age += dt; if (p.age > p.life) return false;
+        p.vx *= .985; p.vy = p.vy*.985 + 90*dt; p.x += p.vx*dt; p.y += p.vy*dt;
+        cx.globalAlpha = Math.max(0, 1 - p.age/p.life);
+        cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, 2, 0, 7); cx.fill();
+        return true;
+      });
+      cx.globalAlpha = 1;
+      if (!done) raf = requestAnimationFrame(frame);
+    }
+    function close(){
+      if (done) return; done = true;
+      ov.classList.add("out");
+      setTimeout(() => { cancelAnimationFrame(raf); ov.remove(); removeEventListener("resize", size); }, 600);
+    }
+    raf = requestAnimationFrame(frame);
+    requestAnimationFrame(() => ov.classList.add("in"));
+    setTimeout(close, 4000);
+    ov.addEventListener("click", close);
+    addEventListener("keydown", e => { if (e.key === "Escape") close(); }, { once: true });
+  })();
+
   const y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
   const nav = document.getElementById("nav");
   const burger = document.getElementById("burger");

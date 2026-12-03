@@ -5,11 +5,15 @@
    note: text in English (en) and French (fr)
    venue / city can be plain text or { en: "...", fr: "..." }
    Shows move to "Past shows" automatically after their date.
+   tonight: optional sentence shown with the yellow fireworks on the
+   day of the show (otherwise: "See you tonight at <venue>").
+   Preview the fireworks: www.stoneberized.com/?jourdeconcert
    ========================================================= */
 const SHOWS = [
   { date: "2027-04-10", venue: { en: "Soon to be announced", fr: "Bientôt annoncé" }, city: "",
     note: { en: "Stay tuned", fr: "Restez connectés" } },
   { date: "2026-12-04", venue: "OM Seraing", city: "Seraing, BE", link: "https://omconcerts.be/en/concert/bizkit-park-2/",
+    tonight: { en: "See you tonight at the OM in Seraing!", fr: "Rendez-vous ce soir à l’OM de Seraing !" },
     note: { en: "Support for Bizkit Park", fr: "Première partie de Bizkit Park" } },
   { date: "2026-07-11", venue: "Mead House Festival", city: "" },
   { date: "2026-05-29", venue: "Primitive Music", city: "Romsée, BE",
@@ -51,6 +55,7 @@ const T = {
     tracks:"Featuring the singles <b>Like A Dog</b> and <b>Smash It!</b> — both played on Classic 21.",
     h_shows:"Live <em>shows</em>", past:"Past shows", info:"Info",
     no_shows:"New dates coming soon — follow us to stay tuned.",
+    showday:"Show day!", showday_at:"See you tonight at",
     h_band:"From <em>Liège</em>",
     bio1:"Stoneberized is a nu-metal band from Liège, Belgium, formed in 2022 and fed as much by stoner rock as by alternative metal.",
     bio2:"Their sound swings between weight and tension — massive riffs, thick textures and more frontal passages, carried by hybrid vocals somewhere between rap and scream. No walls between genres: the influences cross freely.",
@@ -75,6 +80,7 @@ const T = {
     tracks:"Avec les singles <b>Like A Dog</b> et <b>Smash It!</b> — tous deux diffusés sur Classic 21.",
     h_shows:"<em>Concerts</em>", past:"Concerts passés", info:"Infos",
     no_shows:"De nouvelles dates arrivent bientôt — suivez-nous pour ne rien rater.",
+    showday:"Jour de concert !", showday_at:"Rendez-vous ce soir :",
     h_band:"Made in <em>Liège</em>",
     bio1:"Stoneberized est un groupe nu-metal liégeois formé en 2022, nourri autant par le stoner que par le metal alternatif.",
     bio2:"Leur son oscille entre lourdeur et tension, alternant riffs massifs, textures épaisses et passages plus frontaux, portés par un chant hybride entre rap et scream. Le groupe revendique une approche sans cloison, où les influences se croisent librement.",
