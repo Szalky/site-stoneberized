@@ -36,7 +36,6 @@ const GALLERY = [
   { file: "08.jpg", by: "Moksha Photo" },
   { file: "09.jpg", by: "Hugues Pagacz / Reflektor" },
   { file: "10.jpg", by: "Moksha Photo" },
-  { file: "11.jpg", by: "Moksha Photo" },
   { file: "12.jpg", by: "Moksha Photo" },
 ];
 
