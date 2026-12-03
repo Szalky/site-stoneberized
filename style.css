@@ -217,3 +217,13 @@
     .gallery{height:min(56vh,440px)}
     .slide img{height:min(50vh,400px);max-width:72vw}
   }
+
+  /* SHOW DAY (fireworks) */
+  .showday{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#0b0b0bcc;opacity:0;transition:opacity .5s;cursor:pointer}
+  .showday.in{opacity:1}
+  .showday.out{opacity:0}
+  .showday canvas{position:absolute;inset:0;width:100%;height:100%}
+  .showday-txt{position:relative;text-align:center;padding:0 6vw;font-family:StoneB,Teko,Impact,sans-serif;text-transform:uppercase;transform:scale(.85);transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
+  .showday.in .showday-txt{transform:scale(1)}
+  .showday-h{font-size:clamp(56px,11vw,150px);line-height:.95;color:var(--yellow);letter-spacing:.02em;text-shadow:0 0 40px #ffd40066,0 4px 30px #000}
+  .showday-p{margin-top:14px;font-size:clamp(24px,3.6vw,46px);line-height:1.1;color:var(--white);letter-spacing:.04em;text-shadow:0 2px 20px #000}
