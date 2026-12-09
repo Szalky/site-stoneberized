@@ -1,0 +1,40 @@
+/* Stoneberized — press kit page (epk.html): live history table + press photos.
+   Shows come from SHOWS in data.js. Press photos: edit PRESS below. */
+(function(){
+  const PRESS = [
+    { file: "img/gallery/01.jpg", by: "Hugues Pagacz / Reflektor" },
+    { file: "img/gallery/03.jpg", by: "Hugues Pagacz / Reflektor" },
+    { file: "img/band.jpg", by: "" },
+    { file: "img/wage-effect.jpg", by: "", cover: true },
+  ];
+  const lang = () => (document.documentElement.lang === "fr" ? "fr" : "en");
+  const tr = v => (v && typeof v === "object") ? (v[lang()] || v.en || "") : (v || "");
+  const fmt = iso => iso.split("-").reverse().join("/");
+
+  function shows(){
+    const up = document.getElementById("epk-up"), past = document.getElementById("epk-past");
+    if (!up || typeof SHOWS === "undefined") return;
+    const today = new Date(); today.setHours(0,0,0,0);
+    const row = s => `<tr><td class="d">${fmt(s.date)}</td><td class="v">${tr(s.venue)}${s.note && new Date(s.date+"T00:00:00") >= today ? ` <small>${tr(s.note)}</small>` : ""}</td><td class="c">${tr(s.city).replace(/, BE$/, "")}</td></tr>`;
+    const isUp = s => new Date(s.date+"T00:00:00") >= today;
+    up.innerHTML = SHOWS.filter(isUp).sort((a,b)=>a.date.localeCompare(b.date)).map(row).join("");
+    past.innerHTML = SHOWS.filter(s=>!isUp(s)).sort((a,b)=>b.date.localeCompare(a.date)).map(row).join("");
+  }
+
+  function photos(){
+    const g = document.getElementById("epk-photos"); if (!g) return;
+    const L = { en: { dl: "Download", by: "Photo:", cover: "EP cover" }, fr: { dl: "Télécharger", by: "Photo :", cover: "Pochette de l’EP" } }[lang()];
+    g.innerHTML = PRESS.map(p => `<figure>
+      <a href="${p.file}" target="_blank" rel="noopener"><img src="${p.file}" alt="Stoneberized" loading="lazy"></a>
+      <figcaption><span>${p.cover ? L.cover : (p.by ? `${L.by} ${p.by}` : "")}</span><a class="tag" href="${p.file}" download>${L.dl}</a></figcaption>
+    </figure>`).join("");
+  }
+
+  // PDF button: only shown once the PDF has been uploaded to the site
+  const pdf = document.getElementById("epk-pdf");
+  if (pdf) fetch(pdf.getAttribute("href"), { method: "HEAD" }).then(r => { if (r.ok) pdf.hidden = false; }).catch(() => {});
+
+  function render(){ shows(); photos(); }
+  render();
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setTimeout(render)));
+})();
