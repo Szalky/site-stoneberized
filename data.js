@@ -61,7 +61,7 @@ const GALLERY = [
    ========================================================= */
 const T = {
   en: {
-    nav_music:"Music", nav_shows:"Shows", nav_band:"Band", nav_merch:"Merch", nav_photos:"Photos", nav_contact:"Contact",
+    nav_music:"Music", nav_shows:"Shows", nav_band:"Band", nav_merch:"Merch", nav_photos:"Photos", nav_contact:"Contact/EPK",
     h_photos:"Live <em>photos</em>", photo_by:"Photo:",
     merch_h:"<em>Merch</em>", merch_txt:"T-shirts and more are on their way. Ask us at a show or drop us a line.", merch_soon:"Coming soon", merch_btn:"Ask us",
     kicker:"New EP out now",
@@ -95,7 +95,7 @@ const T = {
     epk_contact_h:"Booking &amp; <em>contact</em>", epk_contact_txt:"Shows, festivals, press — write to us.", epk_lang:"Language", epk_logos_h:"Lo<em>gos</em>", epk_logos_txt:"Transparent PNG files, for posters, flyers and line-ups.", epk_logo_name:"Band name", epk_logo_icon:"Logo", epk_dl:"Download"
   },
   fr: {
-    nav_music:"Musique", nav_shows:"Concerts", nav_band:"Le groupe", nav_merch:"Merch", nav_photos:"Photos", nav_contact:"Contact",
+    nav_music:"Musique", nav_shows:"Concerts", nav_band:"Le groupe", nav_merch:"Merch", nav_photos:"Photos", nav_contact:"Contact/EPK",
     h_photos:"<em>Photos</em> live", photo_by:"Photo :",
     merch_h:"<em>Merch</em>", merch_txt:"T-shirts et autres articles arrivent bientôt. Demandez-nous au concert ou écrivez-nous.", merch_soon:"Bientôt disponible", merch_btn:"Nous contacter",
     kicker:"Nouvel EP disponible",
@@ -130,7 +130,7 @@ const T = {
   },
   nl: {
     nav_music:"Muziek", nav_shows:"Concerten", nav_band:"De band",
-    nav_merch:"Merch", nav_photos:"Foto's", nav_contact:"Contact",
+    nav_merch:"Merch", nav_photos:"Foto's", nav_contact:"Contact/EPK",
     h_photos:"Live <em>foto's</em>", photo_by:"Foto:", merch_h:"<em>Merch</em>",
     merch_txt:"T-shirts en meer zijn onderweg. Vraag ernaar op een concert of stuur ons een bericht.", merch_soon:"Binnenkort beschikbaar", merch_btn:"Contacteer ons",
     kicker:"Nieuwe EP nu uit", sub:"Nu-metal uit Luik. Zware riffs, dikke texturen, rap en scream.", listen:"Luister op Spotify",
