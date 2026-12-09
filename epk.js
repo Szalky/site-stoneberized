@@ -7,7 +7,7 @@
     { file: "img/band.jpg", by: "" },
     { file: "img/wage-effect.jpg", by: "", cover: true },
   ];
-  const lang = () => (document.documentElement.lang === "fr" ? "fr" : "en");
+  const lang = () => (["fr","nl"].includes(document.documentElement.lang) ? document.documentElement.lang : "en");
   const tr = v => (v && typeof v === "object") ? (v[lang()] || v.en || "") : (v || "");
   const fmt = iso => iso.split("-").reverse().join("/");
 
@@ -23,16 +23,22 @@
 
   function photos(){
     const g = document.getElementById("epk-photos"); if (!g) return;
-    const L = { en: { dl: "Download", by: "Photo:", cover: "EP cover" }, fr: { dl: "Télécharger", by: "Photo :", cover: "Pochette de l’EP" } }[lang()];
+    const L = { en: { dl: "Download", by: "Photo:", cover: "EP cover" }, fr: { dl: "Télécharger", by: "Photo :", cover: "Pochette de l’EP" }, nl: { dl: "Download", by: "Foto:", cover: "EP-cover" } }[lang()];
     g.innerHTML = PRESS.map(p => `<figure>
       <a href="${p.file}" target="_blank" rel="noopener"><img src="${p.file}" alt="Stoneberized" loading="lazy"></a>
       <figcaption><span>${p.cover ? L.cover : (p.by ? `${L.by} ${p.by}` : "")}</span><a class="tag" href="${p.file}" download>${L.dl}</a></figcaption>
     </figure>`).join("");
   }
 
-  // PDF button: only shown once the PDF has been uploaded to the site
-  const pdf = document.getElementById("epk-pdf");
-  if (pdf) fetch(pdf.getAttribute("href"), { method: "HEAD" }).then(r => { if (r.ok) pdf.hidden = false; }).catch(() => {});
+  // PDF button: downloads the press kit in the page language (falls back to the French PDF).
+  // To add a language: upload the PDF to img/ and add its name below.
+  const PDFS = { fr: "img/Stoneberized_EPK_2027_FR.pdf" };
+  function pdfBtn(){
+    const b = document.getElementById("epk-pdf"); if (!b) return;
+    const own = PDFS[lang()];
+    b.setAttribute("href", own || PDFS.fr);
+    if (!own && !/ · FR$/.test(b.textContent)) b.textContent += " · FR";
+  }
 
   // "Booking contact" buttons open the contact form (same form + sending as on the home page, see site.js)
   const modal = document.getElementById("cmodal");
@@ -45,7 +51,7 @@
     addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) close(); });
   }
 
-  function render(){ shows(); photos(); }
+  function render(){ shows(); photos(); pdfBtn(); }
   render();
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setTimeout(render)));
 })();

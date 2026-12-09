@@ -1,12 +1,12 @@
 /* Stoneberized — language switch, menu, concerts list */
 (function(){
   let lang = "en";
-  try { lang = localStorage.getItem("lang") || ((navigator.language||"").toLowerCase().startsWith("fr") ? "fr" : "en"); } catch(e) {}
+  try { const nav = (navigator.language||"").toLowerCase(); lang = localStorage.getItem("lang") || (nav.startsWith("fr") ? "fr" : nav.startsWith("nl") ? "nl" : "en"); } catch(e) {}
   if (!T[lang]) lang = "en";
 
   function renderShows(){
     const today = new Date(); today.setHours(0,0,0,0);
-    const loc = lang === "fr" ? "fr-BE" : "en-GB";
+    const loc = { fr: "fr-BE", nl: "nl-BE" }[lang] || "en-GB";
     const fmt = d => d.toLocaleDateString(loc,{day:"2-digit",month:"short"}).replace(".","").toUpperCase();
     const tr = v => (v && typeof v === "object") ? (v[lang] || v.en || "") : (v || "");
     const row = s => {
