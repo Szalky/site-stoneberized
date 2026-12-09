@@ -10,8 +10,10 @@
    Preview the fireworks: www.stoneberized.com/?jourdeconcert
    ========================================================= */
 const SHOWS = [
-  { date: "2027-04-10", venue: { en: "Soon to be announced", fr: "Bientôt annoncé" }, city: "",
-    note: { en: "Stay tuned", fr: "Restez connectés" } },
+  { date: "2027-04-10", venue: { en: "Liège area", fr: "Région liégeoise" }, city: "",
+    note: { en: "Details coming soon", fr: "Infos à venir" } },
+  { date: "2027-03-13", venue: { en: "Liège area", fr: "Région liégeoise" }, city: "",
+    note: { en: "Details coming soon", fr: "Infos à venir" } },
   { date: "2026-12-04", venue: "OM Seraing", city: "Seraing, BE", link: "https://omconcerts.be/en/concert/bizkit-park-2/",
     tonight: { en: "See you tonight at the OM in Seraing!", fr: "Rendez-vous ce soir à l’OM de Seraing !" },
     note: { en: "Support for Bizkit Park", fr: "Première partie de Bizkit Park" } },
