@@ -23,9 +23,26 @@
     const past = SHOWS.filter(s=>new Date(s.date+"T00:00:00")<today).sort((a,b)=>b.date.localeCompare(a.date));
     if (!document.getElementById("upcoming")) return;
     document.getElementById("upcoming").innerHTML = up.length ? up.map(row).join("") : `<p class="empty">${T[lang].no_shows}</p>`;
-    document.getElementById("past").innerHTML = past.map(row).join("");
-    document.getElementById("past-wrap").hidden = !past.length;
+    const LIMIT = 6, more = document.getElementById("past-more");
+    document.getElementById("past").innerHTML = (pastAll ? past : past.slice(0, LIMIT)).map(row).join("");
+    more.hidden = past.length <= LIMIT;
+    more.textContent = pastAll ? T[lang].more_less : `${T[lang].more_all} (${past.length})`;
   }
+
+  // shows: two tabs (upcoming / past) + "show all" for the past list
+  let pastAll = false;
+  function showTab(t){
+    document.querySelectorAll(".stab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
+    const u = document.getElementById("upcoming"), p = document.getElementById("past-wrap");
+    if (u) u.hidden = t !== "up";
+    if (p) p.hidden = t !== "past";
+  }
+  document.querySelectorAll(".stab").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+  const pm = document.getElementById("past-more");
+  if (pm) pm.addEventListener("click", () => {
+    pastAll = !pastAll; renderShows();
+    if (!pastAll) document.getElementById("shows").scrollIntoView({behavior:"smooth"});
+  });
 
   function renderGallery(){
     const g = document.getElementById("gallery");

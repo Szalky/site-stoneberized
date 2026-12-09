@@ -4,7 +4,8 @@
    date: "YYYY-MM-DD"   link: optional (tickets / event page)
    note: text in English (en) and French (fr)
    venue / city can be plain text or { en: "...", fr: "..." }
-   Shows move to "Past shows" automatically after their date.
+   Shows move to "Past shows" automatically after their date
+   (the "Past shows" tab shows the 6 latest, then a "Show all" button).
    tonight: optional sentence shown with the yellow fireworks on the
    day of the show (otherwise: "See you tonight at <venue>").
    Preview the fireworks: www.stoneberized.com/?jourdeconcert
@@ -14,13 +15,25 @@ const SHOWS = [
     note: { en: "Details coming soon", fr: "Infos à venir" } },
   { date: "2027-03-13", venue: { en: "Liège area", fr: "Région liégeoise" }, city: "",
     note: { en: "Details coming soon", fr: "Infos à venir" } },
-  { date: "2026-12-04", venue: "OM Seraing", city: "Seraing, BE", link: "https://omconcerts.be/en/concert/bizkit-park-2/",
+  { date: "2026-12-04", venue: "OM", city: "Seraing, BE", link: "https://omconcerts.be/en/concert/bizkit-park-2/",
     tonight: { en: "See you tonight at the OM in Seraing!", fr: "Rendez-vous ce soir à l’OM de Seraing !" },
     note: { en: "Support for Bizkit Park", fr: "Première partie de Bizkit Park" } },
-  { date: "2026-07-11", venue: "Mead House Festival", city: "" },
-  { date: "2026-05-29", venue: "Primitive Music", city: "Romsée, BE",
+  { date: "2026-07-11", venue: "Mead House Festival", city: "Bassenge, BE" },
+  { date: "2026-05-29", venue: "Primitive Music", city: "Fléron, BE",
     note: { en: "Wage Effect release show w/ Jungle Underground", fr: "Release show de Wage Effect avec Jungle Underground" } },
+  { date: "2026-04-22", venue: "Primitive Music", city: "Fléron, BE" },
   { date: "2026-03-07", venue: "Metalfest", city: "Alleur, BE" },
+  { date: "2025-12-05", venue: "MJ Sprimont", city: "Sprimont, BE" },
+  { date: "2025-09-06", venue: "Street Art Festival", city: "Tilff, BE" },
+  { date: "2024-12-27", venue: "Le Hangar ASBL", city: "Liège, BE" },
+  { date: "2024-11-07", venue: "Alain Pire & Friends – Deux Ours", city: "Modave, BE" },
+  { date: "2024-10-03", venue: "Unifestival", city: "Liège, BE" },
+  { date: "2024-09-27", venue: "Reflektor", city: "Liège, BE" },
+  { date: "2024-08-10", venue: "Home Made Music Festival", city: "Huy, BE" },
+  { date: "2024-02-23", venue: "MJ Sprimont", city: "Sprimont, BE" },
+  { date: "2023-09-22", venue: "Fire Me! – Primitive Music", city: "Fléron, BE" },
+  { date: "2023-09-02", venue: "Metalfest", city: "Alleur, BE" },
+  { date: "2023-06-09", venue: "La Zone", city: "Liège, BE" },
 ];
 
 /* =========================================================
@@ -54,7 +67,7 @@ const T = {
     listen:"Listen on Spotify", watch_yt:"Watch on YouTube",
     meta:"EP · 4 tracks · Released 15 May 2026",
     tracks:"Featuring the singles <b>Like A Dog</b> and <b>Smash It!</b> — both played on Classic 21.",
-    h_shows:"Live <em>shows</em>", past:"Past shows", info:"Info",
+    h_shows:"Live <em>shows</em>", tab_up:"Upcoming shows", past:"Past shows", info:"Info", more_all:"Show all", more_less:"Show less",
     no_shows:"New dates coming soon — follow us to stay tuned.",
     showday:"Show day!", showday_at:"See you tonight at",
     h_band:"From <em>Liège</em>",
@@ -79,7 +92,7 @@ const T = {
     listen:"Écouter sur Spotify", watch_yt:"Voir sur YouTube",
     meta:"EP · 4 titres · Sorti le 15 mai 2026",
     tracks:"Avec les singles <b>Like A Dog</b> et <b>Smash It!</b> — tous deux diffusés sur Classic 21.",
-    h_shows:"<em>Concerts</em>", past:"Concerts passés", info:"Infos",
+    h_shows:"<em>Concerts</em>", tab_up:"Concerts à venir", past:"Concerts passés", info:"Infos", more_all:"Voir tout", more_less:"Voir moins",
     no_shows:"De nouvelles dates arrivent bientôt — suivez-nous pour ne rien rater.",
     showday:"Jour de concert !", showday_at:"Rendez-vous ce soir :",
     h_band:"Made in <em>Liège</em>",
