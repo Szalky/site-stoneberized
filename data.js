@@ -92,7 +92,7 @@ const T = {
     epk_listen_h:"Listen &amp; <em>watch</em>", epk_all:"Music, videos, photos and dates: everything is on",
     epk_live_h:"Live <em>history</em>", epk_up:"Upcoming", epk_moredates:"More dates to come",
     epk_photos_h:"Press <em>photos</em>", epk_photos_txt:"For press and promotion. Please credit the photographer.",
-    epk_contact_h:"Booking &amp; <em>contact</em>", epk_contact_txt:"Shows, festivals, press — write to us.", epk_lang:"Language", epk_logos_h:"Lo<em>gos</em>", epk_logos_txt:"Transparent PNG files, for posters, flyers and line-ups.", epk_logo_name:"Band name", epk_logo_icon:"Logo", epk_dl:"Download"
+    epk_contact_h:"Booking &amp; <em>contact</em>", epk_contact_txt:"Shows, festivals, press — write to us.", epk_lang:"Language", epk_logos_h:"Lo<em>gos</em>", epk_logos_txt:"Transparent PNG files, for posters, flyers and line-ups.", epk_logo_name:"Band name", epk_logo_icon:"Logo", epk_dl:"Download", epk_dl_choose:"Download the press kit in:", epk_soon:"soon"
   },
   fr: {
     nav_music:"Musique", nav_shows:"Concerts", nav_band:"Le groupe", nav_merch:"Merch", nav_photos:"Photos", nav_contact:"Contact/EPK",
@@ -126,7 +126,7 @@ const T = {
     epk_listen_h:"Écoute &amp; <em>vidéo</em>", epk_all:"Musique, vidéos, photos et dates : tout se trouve sur",
     epk_live_h:"Parcours <em>live</em>", epk_up:"À venir", epk_moredates:"Autres dates à venir",
     epk_photos_h:"Photos <em>presse</em>", epk_photos_txt:"Pour la presse et la promotion. Merci de créditer le photographe.",
-    epk_contact_h:"Booking &amp; <em>contact</em>", epk_contact_txt:"Concerts, festivals, presse : écrivez-nous.", epk_lang:"Langue", epk_logos_h:"Lo<em>gos</em>", epk_logos_txt:"Fichiers PNG sur fond transparent, pour affiches, flyers et line-ups.", epk_logo_name:"Nom du groupe", epk_logo_icon:"Logo", epk_dl:"Télécharger"
+    epk_contact_h:"Booking &amp; <em>contact</em>", epk_contact_txt:"Concerts, festivals, presse : écrivez-nous.", epk_lang:"Langue", epk_logos_h:"Lo<em>gos</em>", epk_logos_txt:"Fichiers PNG sur fond transparent, pour affiches, flyers et line-ups.", epk_logo_name:"Nom du groupe", epk_logo_icon:"Logo", epk_dl:"Télécharger", epk_dl_choose:"Télécharger l’EPK en :", epk_soon:"bientôt"
   },
   nl: {
     nav_music:"Muziek", nav_shows:"Concerten", nav_band:"De band",
@@ -155,6 +155,6 @@ f_style:"Stijl", f_style_v:"Nu-metal / alternatieve metal",
     epk_listen_h:"Luisteren &amp; <em>kijken</em>", epk_all:"Muziek, video's, foto's en data: alles staat op", epk_live_h:"Live <em>parcours</em>",
     epk_up:"Komend", epk_moredates:"Meer data volgen", epk_photos_h:"Pers<em>foto's</em>",
     epk_photos_txt:"Voor pers en promotie. Vermeld de fotograaf.", epk_contact_h:"Booking &amp; <em>contact</em>", epk_contact_txt:"Concerten, festivals, pers: schrijf ons.",
-    epk_lang:"Taal", epk_logos_h:"Lo<em>go's</em>", epk_logos_txt:"PNG-bestanden met transparante achtergrond, voor affiches, flyers en line-ups.", epk_logo_name:"Bandnaam", epk_logo_icon:"Logo", epk_dl:"Download"
+    epk_lang:"Taal", epk_logos_h:"Lo<em>go's</em>", epk_logos_txt:"PNG-bestanden met transparante achtergrond, voor affiches, flyers en line-ups.", epk_logo_name:"Bandnaam", epk_logo_icon:"Logo", epk_dl:"Download", epk_dl_choose:"Download de EPK in:", epk_soon:"binnenkort"
   }
 };

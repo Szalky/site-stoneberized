@@ -30,14 +30,24 @@
     </figure>`).join("");
   }
 
-  // PDF button: downloads the press kit in the page language (falls back to the French PDF).
+  // "EPK" button: opens a small menu to pick the language of the PDF.
   // To add a language: upload the PDF to img/ and add its name below.
-  const PDFS = { fr: "img/Stoneberized_EPK_2027_FR.pdf" };
-  function pdfBtn(){
-    const b = document.getElementById("epk-pdf"); if (!b) return;
-    const own = PDFS[lang()];
-    b.setAttribute("href", own || PDFS.fr);
-    if (!own && !/ · FR$/.test(b.textContent)) b.textContent += " · FR";
+  const PDFS = { fr: "img/Stoneberized_EPK_2027_FR.pdf", en: "", nl: "" };
+  const NAMES = { fr: "Français", en: "English", nl: "Nederlands" };
+  const dlBtn = document.getElementById("epk-dl-btn"), dlMenu = document.getElementById("epk-dl-menu");
+  function dlList(){
+    const box = document.getElementById("epk-dl-list"); if (!box) return;
+    const soon = (T[lang()] || T.en).epk_soon;
+    box.innerHTML = ["fr","en","nl"].map(k => PDFS[k]
+      ? `<a href="${PDFS[k]}" download><b>${k.toUpperCase()}</b> ${NAMES[k]}</a>`
+      : `<span class="off"><b>${k.toUpperCase()}</b> ${NAMES[k]} <i>${soon}</i></span>`).join("");
+  }
+  if (dlBtn && dlMenu) {
+    const show = v => { dlMenu.hidden = !v; dlBtn.setAttribute("aria-expanded", v); };
+    dlBtn.addEventListener("click", e => { e.stopPropagation(); show(dlMenu.hidden); });
+    dlMenu.addEventListener("click", e => { if (e.target.closest("a")) setTimeout(() => show(false), 100); });
+    document.addEventListener("click", e => { if (!e.target.closest(".epk-dl")) show(false); });
+    addEventListener("keydown", e => { if (e.key === "Escape") show(false); });
   }
 
   // "Booking contact" buttons open the contact form (same form + sending as on the home page, see site.js)
@@ -51,7 +61,7 @@
     addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) close(); });
   }
 
-  function render(){ shows(); photos(); pdfBtn(); }
+  function render(){ shows(); photos(); dlList(); }
   render();
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setTimeout(render)));
 })();

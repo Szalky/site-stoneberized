@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="img/Police-StoneB-2.0.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body class="epk">
 
@@ -43,22 +43,19 @@
 
 <header class="epk-hero">
   <div class="wrap">
-    <div class="epk-top">
-      <a class="btn primary" id="epk-pdf" href="img/Stoneberized_EPK_2027_FR.pdf" download data-i18n="epk_pdf">Download the press kit (PDF)</a>
-      <div class="epk-langpick"><span data-i18n="epk_lang">Language</span>
-        <div class="lang" role="group" aria-label="Language">
-          <button type="button" data-lang="fr" aria-pressed="false">FR</button>
-          <button type="button" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-lang="nl" aria-pressed="false">NL</button>
-        </div>
-      </div>
-    </div>
     <span class="kicker" data-i18n="epk_kicker">Press kit · Booking 2027</span>
     <h1 class="display">Stoneberized</h1>
     <p class="epk-facts" data-i18n="epk_facts">Nu-metal / stoner · Liège, Belgium · since 2022</p>
     <p class="epk-tag" data-i18n="epk_tag">Groove and impact. Built for the stage.</p>
     <div class="btns">
       <button type="button" class="btn open-form" data-i18n="epk_book">Booking contact</button>
+      <div class="epk-dl">
+        <button type="button" class="btn" id="epk-dl-btn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>EPK</button>
+        <div class="epk-dl-menu" id="epk-dl-menu" hidden>
+          <p data-i18n="epk_dl_choose">Choose the language</p>
+          <div id="epk-dl-list"></div>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -194,9 +191,9 @@
   </div>
 </footer>
 
-<script src="data.js?v=10"></script>
+<script src="data.js?v=11"></script>
 <script src="site.js?v=8"></script>
-<script src="epk.js?v=8"></script>
+<script src="epk.js?v=9"></script>
 <script data-goatcounter="https://stoneberized.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

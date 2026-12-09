@@ -297,3 +297,17 @@
   .epk-logos figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;font-size:13px;color:var(--grey)}
   .epk-logos .tag{font-family:StoneB,Teko,sans-serif;font-size:18px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:1px solid var(--yellow);color:var(--yellow);padding:4px 12px 2px;white-space:nowrap}
   .epk-logos .tag:hover{background:var(--yellow);color:var(--black)}
+  .epk-dl{position:relative}
+  .epk-dl .btn svg{width:22px;height:22px;margin-top:-4px}
+  .epk-dl-menu{position:absolute;left:0;top:calc(100% + 8px);z-index:5;min-width:240px;background:var(--ink);border:2px solid var(--yellow);padding:12px 0 6px;box-shadow:0 14px 40px #000c}
+  .epk-dl-menu[hidden]{display:none}
+  .epk-dl-menu p{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--grey);padding:0 16px 6px}
+  .epk-dl-menu a,.epk-dl-menu .off{display:flex;gap:12px;align-items:baseline;padding:9px 16px;text-decoration:none;color:var(--white)}
+  .epk-dl-menu b{font-family:StoneB,Teko,sans-serif;font-weight:400;font-size:22px;color:var(--yellow);min-width:28px}
+  .epk-dl-menu a:hover{background:var(--yellow);color:var(--black)}
+  .epk-dl-menu a:hover b{color:var(--black)}
+  .epk-dl-menu .off{opacity:.45;cursor:default}
+  .epk-dl-menu i{font-size:13px;color:var(--grey)}
+  .epk-hero{overflow:visible}
+  .epk-hero::before{overflow:hidden}
+  @media (max-width:600px){.epk-dl-menu{left:auto;right:0}}
