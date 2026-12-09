@@ -32,13 +32,13 @@
 
   // "EPK" button: opens a small menu to pick the language of the PDF.
   // To add a language: upload the PDF to img/ and add its name below.
-  const PDFS = { fr: "img/Stoneberized_EPK_2027_FR.pdf", en: "", nl: "" };
-  const NAMES = { fr: "Français", en: "English", nl: "Nederlands" };
+  const PDFS = { fr: "img/Stoneberized_EPK_2027_FR.pdf", en: "img/Stoneberized_EPK_2027_EN.pdf", nl: "img/Stoneberized_EPK_2027_NL.pdf", de: "img/Stoneberized_EPK_2027_DE.pdf" };
+  const NAMES = { fr: "Français", en: "English", nl: "Nederlands", de: "Deutsch" };
   const dlBtn = document.getElementById("epk-dl-btn"), dlMenu = document.getElementById("epk-dl-menu");
   function dlList(){
     const box = document.getElementById("epk-dl-list"); if (!box) return;
     const soon = (T[lang()] || T.en).epk_soon;
-    box.innerHTML = ["fr","en","nl"].map(k => PDFS[k]
+    box.innerHTML = ["fr","en","nl","de"].map(k => PDFS[k]
       ? `<a href="${PDFS[k]}" download><b>${k.toUpperCase()}</b> ${NAMES[k]}</a>`
       : `<span class="off"><b>${k.toUpperCase()}</b> ${NAMES[k]} <i>${soon}</i></span>`).join("");
   }
