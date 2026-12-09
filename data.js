@@ -22,7 +22,7 @@ const SHOWS = [
   { date: "2026-05-29", venue: "Primitive Music", city: "Fléron, BE",
     note: { en: "Wage Effect release show w/ Jungle Underground", fr: "Release show de Wage Effect avec Jungle Underground" } },
   { date: "2026-04-22", venue: "Primitive Music", city: "Fléron, BE" },
-  { date: "2026-03-07", venue: "Metalfest", city: "Alleur, BE" },
+  { date: "2026-03-07", venue: "Metal Festival Alleur – Centre Culturel", city: "Ans, BE" },
   { date: "2025-12-05", venue: "MJ Sprimont", city: "Sprimont, BE" },
   { date: "2025-09-06", venue: "Street Art Festival", city: "Tilff, BE" },
   { date: "2024-12-27", venue: "Le Hangar ASBL", city: "Liège, BE" },
@@ -32,7 +32,7 @@ const SHOWS = [
   { date: "2024-08-10", venue: "Home Made Music Festival", city: "Huy, BE" },
   { date: "2024-02-23", venue: "MJ Sprimont", city: "Sprimont, BE" },
   { date: "2023-09-22", venue: "Fire Me! – Primitive Music", city: "Fléron, BE" },
-  { date: "2023-09-02", venue: "Metalfest", city: "Alleur, BE" },
+  { date: "2023-09-02", venue: "Metal Festival Alleur", city: "Alleur, BE" },
   { date: "2023-06-09", venue: "La Zone", city: "Liège, BE" },
 ];
 
