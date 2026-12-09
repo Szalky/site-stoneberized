@@ -7,7 +7,7 @@
     { file: "img/band.jpg", by: "" },
     { file: "img/wage-effect.jpg", by: "", cover: true },
   ];
-  const lang = () => (["fr","nl"].includes(document.documentElement.lang) ? document.documentElement.lang : "en");
+  const lang = () => (["fr","nl","de"].includes(document.documentElement.lang) ? document.documentElement.lang : "en");
   const tr = v => (v && typeof v === "object") ? (v[lang()] || v.en || "") : (v || "");
   const fmt = iso => iso.split("-").reverse().join("/");
 
@@ -23,7 +23,7 @@
 
   function photos(){
     const g = document.getElementById("epk-photos"); if (!g) return;
-    const L = { en: { dl: "Download", by: "Photo:", cover: "EP cover" }, fr: { dl: "Télécharger", by: "Photo :", cover: "Pochette de l’EP" }, nl: { dl: "Download", by: "Foto:", cover: "EP-cover" } }[lang()];
+    const L = { en: { dl: "Download", by: "Photo:", cover: "EP cover" }, fr: { dl: "Télécharger", by: "Photo :", cover: "Pochette de l’EP" }, nl: { dl: "Download", by: "Foto:", cover: "EP-cover" }, de: { dl: "Herunterladen", by: "Foto:", cover: "EP-Cover" } }[lang()];
     g.innerHTML = PRESS.map(p => `<figure>
       <a href="${p.file}" target="_blank" rel="noopener"><img src="${p.file}" alt="Stoneberized" loading="lazy"></a>
       <figcaption><span>${p.cover ? L.cover : (p.by ? `${L.by} ${p.by}` : "")}</span><a class="tag" href="${p.file}" download>${L.dl}</a></figcaption>
