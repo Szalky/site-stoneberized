@@ -11,16 +11,16 @@
    Preview the fireworks: www.stoneberized.com/?jourdeconcert
    ========================================================= */
 const SHOWS = [
-  { date: "2027-04-10", venue: { en: "Liège area", fr: "Région liégeoise", nl: "Regio Luik" }, city: "",
-    note: { en: "Details coming soon", fr: "Infos à venir", nl: "Info volgt" } },
-  { date: "2027-03-13", venue: { en: "Liège area", fr: "Région liégeoise", nl: "Regio Luik" }, city: "",
-    note: { en: "Details coming soon", fr: "Infos à venir", nl: "Info volgt" } },
+  { date: "2027-04-10", venue: { en: "Liège area", fr: "Région liégeoise", nl: "Regio Luik", de: "Region Lüttich" }, city: "",
+    note: { en: "Details coming soon", fr: "Infos à venir", nl: "Info volgt", de: "Infos folgen" } },
+  { date: "2027-03-13", venue: { en: "Liège area", fr: "Région liégeoise", nl: "Regio Luik", de: "Region Lüttich" }, city: "",
+    note: { en: "Details coming soon", fr: "Infos à venir", nl: "Info volgt", de: "Infos folgen" } },
   { date: "2026-12-04", venue: "OM", city: "Seraing, BE", link: "https://omconcerts.be/en/concert/bizkit-park-2/",
-    tonight: { en: "See you tonight at the OM in Seraing!", fr: "Rendez-vous ce soir à l’OM de Seraing !", nl: "Tot vanavond in de OM in Seraing!" },
-    note: { en: "Support for Bizkit Park", fr: "Première partie de Bizkit Park", nl: "Voorprogramma van Bizkit Park" } },
+    tonight: { en: "See you tonight at the OM in Seraing!", fr: "Rendez-vous ce soir à l’OM de Seraing !", nl: "Tot vanavond in de OM in Seraing!", de: "Bis heute Abend im OM in Seraing!" },
+    note: { en: "Support for Bizkit Park", fr: "Première partie de Bizkit Park", nl: "Voorprogramma van Bizkit Park", de: "Vorband von Bizkit Park" } },
   { date: "2026-07-11", venue: "Mead House Festival", city: "Bassenge, BE" },
   { date: "2026-05-29", venue: "Primitive Music", city: "Fléron, BE",
-    note: { en: "Wage Effect release show w/ Jungle Underground", fr: "Release show de Wage Effect avec Jungle Underground", nl: "Releaseshow van Wage Effect met Jungle Underground" } },
+    note: { en: "Wage Effect release show w/ Jungle Underground", fr: "Release show de Wage Effect avec Jungle Underground", nl: "Releaseshow van Wage Effect met Jungle Underground", de: "Releaseshow von Wage Effect mit Jungle Underground" } },
   { date: "2026-04-22", venue: "Primitive Music", city: "Fléron, BE" },
   { date: "2026-03-07", venue: "Metal Festival Alleur – Centre Culturel Ans", city: "Ans, BE" },
   { date: "2025-12-05", venue: "Metal Night – MJ Sprimont", city: "Sprimont, BE" },
@@ -57,7 +57,7 @@ const GALLERY = [
 ];
 
 /* =========================================================
-   TEXTS — English (en), French (fr) and Dutch (nl)
+   TEXTS — English (en), French (fr), Dutch (nl) and German (de)
    ========================================================= */
 const T = {
   en: {
@@ -156,5 +156,36 @@ f_style:"Stijl", f_style_v:"Nu-metal / alternatieve metal",
     epk_up:"Komend", epk_moredates:"Meer data volgen", epk_photos_h:"Pers<em>foto's</em>",
     epk_photos_txt:"Voor pers en promotie. Vermeld de fotograaf.", epk_contact_h:"Booking &amp; <em>contact</em>", epk_contact_txt:"Concerten, festivals, pers: schrijf ons.",
     epk_lang:"Taal", epk_logos_h:"Lo<em>go's</em>", epk_logos_txt:"PNG-bestanden met transparante achtergrond, voor affiches, flyers en line-ups.", epk_logo_name:"Bandnaam", epk_logo_icon:"Logo", epk_dl:"Download", epk_dl_choose:"Download de EPK in:", epk_soon:"binnenkort"
+  },
+  de: {
+    nav_music:"Musik", nav_shows:"Konzerte", nav_band:"Die Band",
+    nav_merch:"Merch", nav_photos:"Fotos", nav_contact:"Kontakt/EPK",
+    h_photos:"Live-<em>Fotos</em>", photo_by:"Foto:", merch_h:"<em>Merch</em>",
+    merch_txt:"T-Shirts und mehr sind unterwegs. Frag uns beim Konzert oder schreib uns.", merch_soon:"Demnächst erhältlich", merch_btn:"Kontaktiere uns",
+    kicker:"Neue EP jetzt erhältlich", sub:"Nu-Metal aus Lüttich. Massive Riffs, dichte Texturen, Rap und Scream.", listen:"Auf Spotify hören",
+    watch_yt:"Auf YouTube ansehen", meta:"EP · 4 Titel · Erschienen am 15. Mai 2026", tracks:"Mit den Singles <b>Like A Dog</b> und <b>Smash It!</b> — beide auf Classic 21 gespielt.",
+    h_shows:"<em>Konzerte</em>", tab_up:"Kommende Konzerte", past:"Vergangene Konzerte",
+    info:"Infos", more_all:"Alle anzeigen", more_less:"Weniger anzeigen",
+    no_shows:"Neue Termine folgen bald — folge uns, um nichts zu verpassen.", showday:"Konzerttag!", showday_at:"Bis heute Abend:",
+    h_band:"Made in <em>Lüttich</em>", bio1:"Stoneberized – das sind vier Kinder von Stoner und Nu-Metal, 2022 in Lüttich zusammengekommen. Ohne sich für eine Seite zu entscheiden, pendelt die Band zwischen dem fetten Sound des Stoner und den frontalen Attacken des Nu-Metal, getragen von einem Gesang, der ohne Vorwarnung von Rap zu Scream wechselt. Die vier Mitglieder kommen aus unterschiedlichen musikalischen Richtungen und stellen ihre Erfahrung in den Dienst eines konsequent hybriden Ansatzes.", bio2:"Nach einem ersten Demo, das auf Classic 21 lief, veröffentlichte die Band am 15. Mai 2026 <b>Wage Effect</b>, eine für die Bühne gemachte EP mit 4 Titeln, angekündigt durch die Singles <b>Like A Dog</b> und <b>Smash It!</b>",
+    f_style:"Stil", f_style_v:"Nu-Metal / Alternative Metal", f_from:"Herkunft",
+    f_from_v:"Lüttich, Belgien", f_rel:"Neueste Veröffentlichung", h_video:"Im <em>Video</em>",
+    h_contact:"<em>Kontakt</em>", c_booking:"Konzerte, Festivals, Kooperationen — schreib uns.", c_press_h:"Pressemappe",
+    c_press:"Bio, Fotos, Cover und Pressemappe.", c_press_btn:"Zur Pressemappe", c_follow_h:"Folge uns",
+    c_follow:"News, Videos und Blicke hinter die Kulissen.", f_h:"Schreib uns eine Nachricht", f_name:"Name",
+    f_email:"Deine E-Mail", f_subject:"Betreff", f_msg:"Nachricht",
+    f_send:"Senden", f_sending:"Wird gesendet…", f_ok:"Danke! Deine Nachricht ist angekommen, wir melden uns bald.",
+    f_err:"Hoppla, die Nachricht konnte nicht gesendet werden. Versuch es erneut oder schreib an stoneberized@outlook.com.", belgium:"Belgien", epk_kicker:"Pressemappe · Booking 2027",
+    epk_facts:"Nu-Metal / Stoner · Lüttich, Belgien · seit 2022", epk_tag:"Groove und Wucht. Gemacht für die Bühne.", epk_pdf:"Pressemappe herunterladen (PDF)",
+    epk_book:"Booking-Kontakt", epk_bio_h:"Bio<em>grafie</em>", epk_bio1:"Stoneberized – das sind vier Kinder von Stoner und Nu-Metal, 2022 in Lüttich zusammengekommen. Ohne sich für eine Seite zu entscheiden, pendelt die Band zwischen dem fetten Sound des Stoner und den frontalen Attacken des Nu-Metal, getragen von einem Gesang, der ohne Vorwarnung von Rap zu Scream wechselt. Die vier Mitglieder kommen aus unterschiedlichen musikalischen Richtungen und stellen ihre Erfahrung in den Dienst eines konsequent hybriden Ansatzes.",
+    epk_bio2:"Nach einem ersten Demo, das auf Classic 21 lief, veröffentlichte die Band am 15. Mai 2026 <b>Wage Effect</b>, eine für die Bühne gemachte EP mit 4 Titeln, angekündigt durch die Singles <b>Like A Dog</b> und <b>Smash It!</b>", epk_lineup_h:"Besetzung", epk_drums:"Schlagzeug",
+    epk_guitar:"Gitarre", epk_bass:"Bass", epk_vocals:"Gesang",
+    epk_disco_h:"Diskografie", epk_demo:"Demo", epk_ep:"EP „Wage Effect“ · 4 Titel",
+    epk_album:"Album in Arbeit", epk_listen_h:"Hören &amp; <em>sehen</em>", epk_all:"Musik, Videos, Fotos und Termine: alles auf",
+    epk_live_h:"Live-<em>Auftritte</em>", epk_up:"Demnächst", epk_moredates:"Weitere Termine folgen",
+    epk_photos_h:"Presse<em>fotos</em>", epk_photos_txt:"Für Presse und Promotion. Bitte den Fotografen nennen.", epk_contact_h:"Booking &amp; <em>Kontakt</em>",
+    epk_contact_txt:"Konzerte, Festivals, Presse: schreib uns.", epk_lang:"Sprache", epk_logos_h:"Lo<em>gos</em>",
+    epk_logos_txt:"PNG-Dateien mit transparentem Hintergrund, für Plakate, Flyer und Line-ups.", epk_logo_name:"Bandname", epk_logo_icon:"Logo",
+    epk_dl:"Herunterladen", epk_dl_choose:"Pressemappe herunterladen auf:", epk_soon:"bald"
   }
 };
