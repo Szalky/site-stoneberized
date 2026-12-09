@@ -34,6 +34,17 @@
   const pdf = document.getElementById("epk-pdf");
   if (pdf) fetch(pdf.getAttribute("href"), { method: "HEAD" }).then(r => { if (r.ok) pdf.hidden = false; }).catch(() => {});
 
+  // "Booking contact" buttons open the contact form (same form + sending as on the home page, see site.js)
+  const modal = document.getElementById("cmodal");
+  if (modal) {
+    const open = () => { modal.hidden = false; document.body.style.overflow = "hidden"; setTimeout(() => modal.querySelector("input[name=name]").focus(), 50); };
+    const close = () => { modal.hidden = true; document.body.style.overflow = ""; };
+    document.querySelectorAll(".open-form").forEach(b => b.addEventListener("click", open));
+    modal.querySelector(".cmodal-close").addEventListener("click", close);
+    modal.addEventListener("click", e => { if (e.target === modal) close(); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) close(); });
+  }
+
   function render(){ shows(); photos(); }
   render();
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setTimeout(render)));

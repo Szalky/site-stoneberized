@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="img/Police-StoneB-2.0.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body class="epk">
 
@@ -47,7 +47,7 @@
     <p class="epk-tag" data-i18n="epk_tag">Groove and impact. Built for the stage.</p>
     <div class="btns">
       <a class="btn primary" id="epk-pdf" href="img/Stoneberized_EPK_2027_FR.pdf" download hidden data-i18n="epk_pdf">Download the PDF</a>
-      <a class="btn" href="mailto:stoneberized@outlook.com?subject=Booking%20Stoneberized" data-i18n="epk_book">Booking contact</a>
+      <button type="button" class="btn open-form" data-i18n="epk_book">Booking contact</button>
     </div>
   </div>
 </header>
@@ -129,6 +129,7 @@
         <h3 class="display">Booking</h3>
         <p data-i18n="epk_contact_txt">Shows, festivals, press — write to us.</p>
         <a class="mail" href="mailto:stoneberized@outlook.com">stoneberized@outlook.com</a>
+        <div class="btns"><button type="button" class="btn primary open-form" data-i18n="f_h">Send us a message</button></div>
       </div>
       <div class="card">
         <h3 class="display" data-i18n="c_follow_h">Follow</h3>
@@ -139,6 +140,26 @@
   </div>
 </section>
 
+<div class="cmodal" id="cmodal" hidden>
+  <div class="cmodal-box" role="dialog" aria-modal="true" aria-labelledby="cmodal-h">
+    <button type="button" class="cmodal-close" aria-label="Close">&#10005;</button>
+    <form class="cform" id="cform" action="https://formsubmit.co/stoneberized@outlook.com" method="POST">
+      <h3 class="display" id="cmodal-h" data-i18n="f_h">Send us a message</h3>
+      <div class="cform-row">
+        <label><span data-i18n="f_name">Name</span><input type="text" name="name" required maxlength="100" autocomplete="name"></label>
+        <label><span data-i18n="f_email">Your e-mail</span><input type="email" name="email" required maxlength="150" autocomplete="email"></label>
+      </div>
+      <label><span data-i18n="f_subject">Subject</span><input type="text" name="title" required maxlength="150"></label>
+      <label><span data-i18n="f_msg">Message</span><textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cform-foot">
+        <button type="submit" class="btn primary" data-i18n="f_send">Send</button>
+        <p class="cform-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> Stoneberized · Liège, <span data-i18n="belgium">Belgium</span></span>
@@ -148,7 +169,7 @@
 
 <script src="data.js?v=6"></script>
 <script src="site.js?v=6"></script>
-<script src="epk.js?v=6"></script>
+<script src="epk.js?v=7"></script>
 <script data-goatcounter="https://stoneberized.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
