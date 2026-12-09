@@ -79,11 +79,22 @@ const T = {
     f_style:"Style", f_style_v:"Nu-metal / alternative metal", f_from:"From", f_from_v:"Liège, Belgium", f_rel:"Latest release",
     h_video:"Watch <em>us</em>", h_contact:"Get in <em>touch</em>",
     c_booking:"Shows, festivals, collaborations — write to us.",
-    c_press_h:"Press kit", c_press:"Bio, photos, cover art and EPK (FR / EN).", c_press_btn:"Download EPK",
+    c_press_h:"Press kit", c_press:"Bio, photos, cover art and EPK (FR / EN).", c_press_btn:"View the press kit",
     c_follow_h:"Follow", c_follow:"News, videos and behind the scenes.",
     f_h:"Send us a message", f_name:"Name", f_email:"Your e-mail", f_subject:"Subject", f_msg:"Message", f_send:"Send",
     f_sending:"Sending…", f_ok:"Thanks! Your message has been sent — we'll get back to you soon.", f_err:"Oops, the message could not be sent. Please try again or write to stoneberized@outlook.com.",
-    belgium:"Belgium"
+    belgium:"Belgium",
+    epk_kicker:"Press kit · Booking 2027", epk_facts:"Nu-metal / stoner · Liège, Belgium · since 2022", epk_tag:"Groove and impact. Built for the stage.",
+    epk_pdf:"Download the PDF", epk_book:"Booking contact", epk_bio_h:"Bio<em>graphy</em>",
+    epk_bio1:"Stoneberized is four children of stoner and nu-metal, brought together in Liège in 2022. Refusing to pick a side, the band swings from the fat sound of stoner to the frontal attacks of nu-metal, carried by vocals that jump from rap to scream without warning.",
+    epk_bio2:"Coming from different musical backgrounds, the four members put their experience at the service of a resolutely hybrid approach. After a first demo aired on Classic 21, the band released <b>Wage Effect</b> on 15 May 2026 — a 4-track EP built for the stage, preceded by the singles <b>Like A Dog</b> and <b>Smash It!</b>, the former played on Classic 21 Metal.",
+    epk_bio3:"And it all makes sense live: Wage Effect release show at Primitive Music alongside Jungle Underground, Mead House Festival, support for Bizkit Park at the OM (Seraing)… A roar that smells of sweat and beer, with only one destination: the pit.",
+    epk_lineup_h:"Line-up", epk_drums:"Drums", epk_guitar:"Guitar", epk_bass:"Bass", epk_vocals:"Vocals",
+    epk_disco_h:"Discography", epk_demo:"Demo", epk_ep:"EP “Wage Effect” · 4 tracks", epk_album:"Album in the works",
+    epk_listen_h:"Listen &amp; <em>watch</em>", epk_all:"Music, videos, photos and dates: everything is on",
+    epk_live_h:"Live <em>history</em>", epk_up:"Upcoming", epk_moredates:"More dates to come",
+    epk_photos_h:"Press <em>photos</em>", epk_photos_txt:"For press and promotion. Please credit the photographer.",
+    epk_contact_h:"Booking &amp; <em>contact</em>", epk_contact_txt:"Shows, festivals, press — write to us."
   },
   fr: {
     nav_music:"Musique", nav_shows:"Concerts", nav_band:"Le groupe", nav_merch:"Merch", nav_photos:"Photos", nav_contact:"Contact",
@@ -104,10 +115,21 @@ const T = {
     f_style:"Style", f_style_v:"Nu-metal / metal alternatif", f_from:"Origine", f_from_v:"Liège, Belgique", f_rel:"Dernière sortie",
     h_video:"En <em>vidéo</em>", h_contact:"<em>Contact</em>",
     c_booking:"Concerts, festivals, collaborations — écrivez-nous.",
-    c_press_h:"Dossier presse", c_press:"Bio, photos, pochette et EPK (FR / EN).", c_press_btn:"Télécharger l'EPK",
+    c_press_h:"Dossier presse", c_press:"Bio, photos, pochette et EPK (FR / EN).", c_press_btn:"Voir l'EPK",
     c_follow_h:"Suivez-nous", c_follow:"Actus, vidéos et coulisses.",
     f_h:"Envoyez-nous un message", f_name:"Nom", f_email:"Votre e-mail", f_subject:"Titre", f_msg:"Message", f_send:"Envoyer",
     f_sending:"Envoi…", f_ok:"Merci ! Votre message est bien parti, on vous répond vite.", f_err:"Oups, le message n'a pas pu être envoyé. Réessayez ou écrivez à stoneberized@outlook.com.",
-    belgium:"Belgique"
+    belgium:"Belgique",
+    epk_kicker:"Dossier de presse · Booking 2027", epk_facts:"Nu-metal / stoner · Liège, Belgique · depuis 2022", epk_tag:"Du groove, de l’impact. Taillé pour la scène.",
+    epk_pdf:"Télécharger le PDF", epk_book:"Contact booking", epk_bio_h:"Bio<em>graphie</em>",
+    epk_bio1:"Stoneberized, c’est quatre enfants du stoner et du nu-metal, réunis à Liège en 2022. Sans choisir son camp, le groupe bascule du son gras du stoner aux attaques frontales du nu-metal, porté par un chant qui passe du rap au scream sans prévenir.",
+    epk_bio2:"Venus d’horizons musicaux différents, les quatre membres mettent leur expérience au service d’une approche résolument hybride. Après une première démo diffusée sur Classic 21, le groupe a sorti le 15 mai 2026 <b>Wage Effect</b>, un EP 4 titres pensé pour la scène, précédé des singles <b>Like A Dog</b> et <b>Smash It!</b>, le premier ayant tourné sur Classic 21 Metal.",
+    epk_bio3:"Et c’est en live que tout prend son sens : release show au Primitive Music aux côtés de Jungle Underground, Mead House Festival, première partie de Bizkit Park à l’OM (Seraing)… Un vrombissement qui sent la sueur et la bière, et une seule destination : la fosse.",
+    epk_lineup_h:"Formation", epk_drums:"Batterie", epk_guitar:"Guitare", epk_bass:"Basse", epk_vocals:"Chant",
+    epk_disco_h:"Discographie", epk_demo:"Démo", epk_ep:"EP « Wage Effect » · 4 titres", epk_album:"Album en préparation",
+    epk_listen_h:"Écoute &amp; <em>vidéo</em>", epk_all:"Musique, vidéos, photos et dates : tout se trouve sur",
+    epk_live_h:"Parcours <em>live</em>", epk_up:"À venir", epk_moredates:"Autres dates à venir",
+    epk_photos_h:"Photos <em>presse</em>", epk_photos_txt:"Pour la presse et la promotion. Merci de créditer le photographe.",
+    epk_contact_h:"Booking &amp; <em>contact</em>", epk_contact_txt:"Concerts, festivals, presse : écrivez-nous."
   }
 };
