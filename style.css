@@ -80,10 +80,17 @@
   .show .city{color:var(--grey);font-size:15px}
   .show .tag{font-family:StoneB,Teko,sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:1px solid var(--yellow);color:var(--yellow);padding:5px 14px 3px;white-space:nowrap}
   .show .tag:hover{background:var(--yellow);color:var(--black)}
-  .past .show{opacity:.55;padding:14px 0}
+  .past .show{opacity:.8;padding:14px 0}
   .past .show .date{font-size:32px;color:var(--white)}
   .past .show .venue{font-size:17px}
   .empty{color:var(--grey);padding:16px 0}
+  .show-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 14px}
+  .stab{background:none;border:2px solid var(--yellow);color:var(--yellow);font-family:StoneB,Teko,sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.06em;padding:8px 18px 4px;cursor:pointer;transition:.2s}
+  .stab:hover{background:#ffd4001a}
+  .stab[aria-selected="true"]{background:var(--yellow);color:var(--black)}
+  .past .more{display:inline-block;margin-top:22px;background:none;cursor:pointer;font-family:StoneB,Teko,sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--yellow);color:var(--yellow);padding:6px 16px 3px}
+  .past .more:hover{background:var(--yellow);color:var(--black)}
+  .past .more[hidden]{display:none}
   @media (max-width:600px){.show{grid-template-columns:112px 1fr;gap:14px}.show .tag{grid-column:2;justify-self:start}.show .date{font-size:36px}}
 
   /* BAND */
@@ -156,6 +163,7 @@
     .tracks{margin-bottom:6px}
     iframe.spotify{height:80px;margin-top:18px}
     .shows h3{font-size:24px}
+    .stab{font-size:18px;padding:7px 12px 3px}
     .show{grid-template-columns:86px 1fr;gap:12px;padding:16px 0}
     .show .date{font-size:30px}
     .show .date small{font-size:16px}
@@ -164,7 +172,6 @@
     .show .tag{font-size:17px;padding:4px 10px 1px}
     .past .show{padding:10px 0}
     .past .show .date{font-size:24px}
-    .past h3{margin-top:30px !important}
     .band{gap:24px}
     .band img{aspect-ratio:1/1;object-position:50% 45%}
     .band p.lead{font-size:18px}
