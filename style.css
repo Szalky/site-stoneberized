@@ -244,7 +244,7 @@
   .epk-hero::before{content:"";position:absolute;inset:0;background:url(img/hero.jpg) center/cover;opacity:.35}
   .epk-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0b0b88,#0b0b0b 95%)}
   .epk-hero .wrap{position:relative;z-index:1}
-  .epk-hero h1{font-size:clamp(64px,11vw,150px);margin:14px 0 8px}
+  .epk-hero h1{font-size:clamp(64px,11vw,150px);margin:14px 0 18px;color:var(--yellow)}
   .epk-hero h1 span{color:var(--yellow)}
   .epk-facts{font-family:StoneB,Teko,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(20px,2.4vw,28px);color:var(--white)}
   .epk-tag{color:#ccc;font-style:italic;margin-top:4px}
