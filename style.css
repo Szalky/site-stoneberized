@@ -42,7 +42,7 @@
   @media (max-width:420px){.right{gap:12px}.lang{font-size:18px}.lang button{padding:5px 7px 1px}}
 
   /* HERO */
-  .hero{min-height:100svh;display:grid;align-items:end;position:relative;overflow:hidden;padding:120px 0 64px}
+  .hero{min-height:min(72svh,700px);display:grid;align-items:end;position:relative;overflow:hidden;padding:120px 0 56px}
   .hero::before{content:"";position:absolute;inset:0;background:url(img/hero.jpg) center/cover;filter:saturate(1.1);opacity:.55;transform:scale(1.05)}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0b0b66 0%,#0b0b0b00 35%,#0b0b0bdd 80%,#0b0b0b 100%)}
   .hero .wrap{position:relative;z-index:1}
@@ -237,7 +237,7 @@
 
   /* EPK PAGE (epk.html) */
   .btn[hidden]{display:none}
-  .epk-hero{position:relative;overflow:hidden;padding:150px 0 70px;border-bottom:1px solid var(--line)}
+  .epk-hero{position:relative;overflow:hidden;padding:110px 0 70px;border-bottom:1px solid var(--line)}
   .epk-hero::before{content:"";position:absolute;inset:0;background:url(img/hero.jpg) center/cover;opacity:.35}
   .epk-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0b0b88,#0b0b0b 95%)}
   .epk-hero .wrap{position:relative;z-index:1}
@@ -282,3 +282,15 @@
   .cmodal-close:hover{color:var(--yellow)}
   button.btn{cursor:pointer;background:none;color:inherit}
   button.btn.primary{background:var(--yellow);color:var(--black)}
+  .epk-top{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-bottom:34px}
+  .epk-langpick{display:flex;align-items:center;gap:12px;font-family:StoneB,Teko,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:20px;color:var(--grey)}
+  .epk-langpick .lang{font-size:22px}
+  .epk-langpick .lang button{padding:8px 14px 4px}
+  @media (max-width:600px){.epk-top{margin-bottom:24px}.epk-top .btn{width:100%;justify-content:center}}
+  .epk-logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .epk-logos figure{background:var(--ink);border:1px solid var(--line)}
+  .logo-box{height:220px;display:grid;place-items:center;padding:24px;background:#1d1d1d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='10' height='10' fill='%23262626'/%3E%3Crect x='10' y='10' width='10' height='10' fill='%23262626'/%3E%3C/svg%3E")}
+  .logo-box img{height:172px;width:100%;object-fit:contain}
+  .epk-logos figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;font-size:13px;color:var(--grey)}
+  .epk-logos .tag{font-family:StoneB,Teko,sans-serif;font-size:18px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:1px solid var(--yellow);color:var(--yellow);padding:4px 12px 2px;white-space:nowrap}
+  .epk-logos .tag:hover{background:var(--yellow);color:var(--black)}
